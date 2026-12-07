@@ -102,7 +102,7 @@ void loop() {
     beamBroken = true;
     Serial.println("TRIPWIRE TRIGGERED!");
     count += 1;
-    String msg = "TRIGGERED: " + String(count);
+    String msg = "TRIGGERED";
     client.publish(mqtt_topic, msg.c_str());
   } 
   // 2. Re-arm only after light returns near baseline
