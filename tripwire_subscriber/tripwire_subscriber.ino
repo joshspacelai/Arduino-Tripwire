@@ -11,6 +11,7 @@ IPAddress arduino_ip(192, 168, 50, 5);
 IPAddress mqtt_server(192, 168, 50, 1);
 const int mqtt_port = 1883;
 const char* mqtt_topic = "tripwire/status";
+const char* device_topic = "tripwire/device";
 
 EthernetClient ethClient;
 PubSubClient client(ethClient);
@@ -54,11 +55,13 @@ void reconnect() {
   while (!client.connected()) {
     Serial.print("Connecting to MQTT broker...");
     showLine(0, "Connecting MQTT");
-    String clientId = "ArduinoLcdReceiver-" + String(random(0xffff), HEX);
+    String clientId = "ArduinoSubscriber-" + String(random(0xffff), HEX);
+    String  connectMsg = clientId + " - Connected";
 
     if (client.connect(clientId.c_str())) {
       Serial.println("connected!");
       client.subscribe(mqtt_topic);
+      client.publish(device_topic, connectMsg.c_str());
       showLine(0, "Waiting...");
     } else {
       Serial.print("failed, rc=");
