@@ -18,9 +18,10 @@ PubSubClient client(ethClient);
 int triggerCount = 0;
 
 void showLine(int row, const char* text) {
-  lcd.setCursor(0, row);
-  lcd.print(text);
-  for (int i = strlen(text); i < 16; i++) lcd.print(' ');  // clear leftovers
+  Serial.println(text);
+//  lcd.setCursor(0, row);
+//  lcd.print(text);
+//  for (int i = strlen(text); i < 16; i++) lcd.print(' ');  // clear leftovers
 }
 
 void showCount() {
@@ -32,7 +33,7 @@ void showCount() {
 // Runs every time a message arrives on a subscribed topic
 void callback(char* topic, byte* payload, unsigned int length) {
   char msg[17];
-  unsigned int n = (length < 16) ? length : 16;
+  unsigned int n = (length < 16) ? length : 16; //Cap at 16 for LCD display limit
   memcpy(msg, payload, n);
   msg[n] = '\0';            // MQTT payloads aren't null-terminated
 
@@ -41,16 +42,17 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("]: ");
   Serial.println(msg);
 
+  showLine(0, msg);         // show on top row: latest status
+
   if (strcmp(msg, "TRIGGERED") == 0) {
     triggerCount++;
     showCount();
   }
-  showLine(0, msg);         // top row: latest status
 }
 
 void reconnect() {
   while (!client.connected()) {
-    Serial.print("Connecting to EMQX broker...");
+    Serial.print("Connecting to MQTT broker...");
     showLine(0, "Connecting MQTT");
     String clientId = "ArduinoLcdReceiver-" + String(random(0xffff), HEX);
 
@@ -88,6 +90,7 @@ void setup() {
 
   client.setServer(mqtt_server, mqtt_port);
   client.setCallback(callback);
+  showLine(0, "Ready");
   showCount();
 }
 
@@ -96,4 +99,5 @@ void loop() {
     reconnect();
   }
   client.loop();   // checks for incoming messages and calls callback()
+  Ethernet.maintain();
 }
