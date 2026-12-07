@@ -22,7 +22,6 @@ int baseline = 0;
 int threshold = 0;
 const int sensitivity = 100; // Change needed to trigger
 bool beamBroken = false;     // State lock to prevent repeated triggers
-int count = 0;
 
 void setup_ethernet() {
   Serial.println("Configuring static Ethernet IP...");
@@ -101,7 +100,6 @@ void loop() {
   if (lightLevel > threshold && !beamBroken) {
     beamBroken = true;
     Serial.println("TRIPWIRE TRIGGERED!");
-    count += 1;
     String msg = "TRIGGERED";
     client.publish(mqtt_topic, msg.c_str());
   } 
