@@ -56,6 +56,7 @@ void reconnect() {
     Serial.print("Connecting to MQTT broker...");
     showLine(0, "Connecting MQTT");
     String clientId = "ArduinoSubscriber-" + String(random(0xffff), HEX);
+    Serial.println("client ID: " + clientId);
     String  connectMsg = clientId + " - Connected";
 
     if (client.connect(clientId.c_str())) {
@@ -95,6 +96,7 @@ void setup() {
   client.setCallback(callback);
   showLine(0, "Ready");
   showCount();
+  randomSeed(analogRead(5));
 }
 
 void loop() {
