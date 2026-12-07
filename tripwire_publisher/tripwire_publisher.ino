@@ -48,7 +48,7 @@ void setup_ethernet() {
 
 void reconnect() {
   while (!client.connected()) {
-    Serial.print("Connecting to EMQX broker...");
+    Serial.print("Connecting to MQTT server...");
     String clientId = "ArduinoEthTripwire-" + String(random(0xffff), HEX);
 
     if (client.connect(clientId.c_str())) {
@@ -104,7 +104,6 @@ void loop() {
     count += 1;
     String msg = "TRIGGERED: " + String(count);
     client.publish(mqtt_topic, msg.c_str());
-    Serial.println(msg);
   } 
   // 2. Re-arm only after light returns near baseline
   else if (lightLevel <= (baseline + 30) && beamBroken) {
