@@ -69,8 +69,10 @@ void setup() {
   client.setServer(mqtt_server, mqtt_port);
 
   // --- Auto-Calibrate Laser ---
-  // Aim laser directly at the sensor before powering on
-  Serial.println("Calibrating... Aim laser at sensor.");
+  // Aim laser directly at the sensor to begin calibration
+  Serial.println("Aim laser at sensor to begin");
+  while (analogRead(ldrPin) > 100) {} //Wait until laser is aimed at sensor
+  Serial.println("Calibrating... Keep laser aimed at sensor");
   long total = 0;
   for (int i = 0; i < 50; i++) {
     total += analogRead(ldrPin);
