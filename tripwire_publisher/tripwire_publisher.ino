@@ -41,7 +41,7 @@ void setup_ethernet() {
     Serial.println("Ethernet cable is not connected.");
   }
 
-  Serial.print("Ethernet connected! Arduino IP: ");
+  Serial.print("Ethernet started! Arduino IP: ");
   Serial.println(Ethernet.localIP());
 }
 
